@@ -121,6 +121,9 @@ def export_to_excel(records, save_path, year=DEFAULT_YEAR):
             cell_value = _convert_value_for_excel(raw_value, header)
             cell = ws.cell(row=row_idx, column=col_idx, value=cell_value)
             cell.border = thin_border
+            # 日期列设置显示格式为 M/D（如 8/13，与现有 Excel 一致）
+            if header in DATE_COLS and cell_value is not None:
+                cell.number_format = 'M/D'
             # 数字列右对齐，其他居中
             if header in NUMERIC_COLS:
                 cell.alignment = right_align
